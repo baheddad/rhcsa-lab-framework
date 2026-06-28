@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a problem with the framework, a lab, or the verifier
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill in as much as you can so it
+        can be reproduced quickly.
+  - type: input
+    id: lab
+    attributes:
+      label: Lab ID (if applicable)
+      description: e.g. 18-lvm-create. Leave blank for framework-wide issues.
+      placeholder: 18-lvm-create
+    validations:
+      required: false
+  - type: dropdown
+    id: command
+    attributes:
+      label: Which command was running?
+      options:
+        - install.sh
+        - lab.sh list
+        - lab.sh create
+        - lab.sh verify
+        - lab.sh cleanup
+        - reset.sh
+        - mock-exams/generate-exam.sh
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands you ran, in order.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Paste relevant lines from logs/framework.log.
+      render: shell
+    validations:
+      required: false
+  - type: input
+    id: os
+    attributes:
+      label: OS / version
+      placeholder: RHEL 10.0
+    validations:
+      required: true
+  - type: input
+    id: bash
+    attributes:
+      label: Bash version
+      description: Output of `bash --version | head -1`
+      placeholder: GNU bash, version 5.2.x
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I ran as root where the lab requires it.
+          required: true
+        - label: I ran `sudo ./install.sh` and dependencies are present.
+          required: true

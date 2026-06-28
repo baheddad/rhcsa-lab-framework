@@ -1,0 +1,22 @@
+# Logs
+logs/*.log
+*.log
+
+# Generated mock exam sheets
+mock-exams/EXAM-*.txt
+
+# Runtime/lab state (should live under /var/lib/rhcsa-lab, but ignore locally)
+state/
+*.state
+disks/
+*.img
+
+# Editor / OS noise
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/
+
+# Backups created by the framework
+*.rhcsa.orig

@@ -1,0 +1,13 @@
+# Project-wide ShellCheck configuration.
+#
+# SC2317: "Command appears to be unreachable." This fires on the standard
+# source-guard idiom used in our common/*.sh libraries:
+#     return 0 2>/dev/null || exit 0
+# The construct is intentional and correct for files that may be either
+# sourced or executed, so we disable this purely-informational check.
+disable=SC2317
+
+# SC1090/SC1091: dynamic 'source' paths resolved at runtime cannot be
+# followed statically by ShellCheck. These are expected by design.
+disable=SC1090
+disable=SC1091

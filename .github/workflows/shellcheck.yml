@@ -1,0 +1,49 @@
+name: ShellCheck
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  shellcheck:
+    name: ShellCheck (all scripts)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          shellcheck --version
+
+      - name: Lint all shell scripts
+        run: |
+          set -euo pipefail
+          # Honour the project .shellcheckrc. -x follows sourced files.
+          mapfile -t scripts < <(
+            printf '%s\n' \
+              lab.sh verify.sh cleanup.sh reset.sh install.sh \
+              config/*.conf 2>/dev/null
+            find scripts common labs mock-exams -name '*.sh' -type f
+          )
+          # Drop the .conf entry (not a script) but keep real scripts.
+          files=()
+          for f in "${scripts[@]}"; do
+            case "$f" in
+              *.sh) files+=("$f") ;;
+            esac
+          done
+          printf 'Linting %d scripts\n' "${#files[@]}"
+          shellcheck -x "${files[@]}"
+
+      - name: Syntax check (bash -n)
+        run: |
+          set -euo pipefail
+          find . -name '*.sh' -type f -print0 \
+            | xargs -0 -n1 bash -n
+          echo "All scripts parsed cleanly."

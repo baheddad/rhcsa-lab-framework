@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/OWNER/rhcsa-lab-framework/tree/main/docs
+    about: Installation, Lab, Developer and Architecture guides.
+  - name: Discussions / questions
+    url: https://github.com/OWNER/rhcsa-lab-framework/discussions
+    about: Ask how to use the framework or share study tips.

@@ -1,0 +1,59 @@
+name: Feature or new lab request
+description: Suggest a new lab, a new lab kind, or a framework improvement
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make this the best RHCSA practice framework.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Request type
+      options:
+        - New lab
+        - New lab kind
+        - Framework improvement
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: objective
+    attributes:
+      label: RHCSA objective covered
+      description: Which official objective does this map to?
+      placeholder: Configure local storage / Manage LVM
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What should the lab or feature do?
+    validations:
+      required: true
+  - type: textarea
+    id: randomization
+    attributes:
+      label: What should be randomized?
+      description: For new labs, list the values that should vary per attempt.
+      placeholder: LV name, VG name, size, mount point, filesystem label
+    validations:
+      required: false
+  - type: textarea
+    id: verify
+    attributes:
+      label: Verification objectives
+      description: List each PASS/FAIL check the verifier should perform.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Notes
+      options:
+        - label: The README for a new lab must contain the task ONLY, no solution.
+          required: true
+        - label: I have read CONTRIBUTING.md and the Developer Guide.
+          required: false

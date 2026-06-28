@@ -1,0 +1,52 @@
+01-users|Users|users|Create a user account with a specific UID and login shell.
+02-groups|Groups|users|Create groups and assign group membership.
+03-password-aging|Password Aging|users|Configure password aging policy for an account.
+04-acl|ACL|filesystem|Apply POSIX ACL entries granting a user access to a directory.
+05-permissions|Permissions|filesystem|Set standard octal permissions and ownership on files.
+06-special-permissions|Special Permissions|filesystem|Configure setgid and sticky bit on a shared directory.
+07-collaborative-dir|Collaborative Directory|filesystem|Build a group-collaborative directory with setgid.
+08-selinux-context|SELinux Context|selinux|Set and persist an SELinux file context on a directory.
+09-selinux-boolean|SELinux Boolean|selinux|Enable a persistent SELinux boolean.
+10-selinux-port|SELinux Port|selinux|Label a non-standard port for a service type.
+11-firewalld-service|firewalld Service|firewall|Permit a service permanently through firewalld.
+12-firewalld-port|firewalld Port|firewall|Open a specific port permanently in firewalld.
+13-ssh-key|SSH Key Auth|filesystem|Configure key-based SSH access for a user.
+14-hostname|Hostname|network|Set the system static hostname.
+15-hosts-entry|Hosts Entry|network|Add a static name resolution entry to /etc/hosts.
+16-dns-resolver|DNS Resolver|network|Configure a DNS nameserver for the system.
+17-chrony|Chrony NTP|network|Add an NTP time source to chrony.
+18-network-route|Network Host Mapping|network|Map a hostname to an IP for lab connectivity.
+19-storage-partition|Partition|storage|Create a partition on a lab disk and format it XFS.
+20-storage-mount|Persistent Mount|storage|Format and mount a device persistently via fstab.
+21-lvm-create|LVM Create|storage|Create a PV, VG and LV, then format and mount it.
+22-lvm-extend|LVM Extend|storage|Create an LV sized for later extension and mount it.
+23-swap|Swap|storage|Create and enable a swap volume persistently.
+24-xfs-label|XFS Label|storage|Create an XFS filesystem with a specific label.
+25-ext4-fs|ext4 Filesystem|storage|Create and mount an ext4 filesystem.
+26-systemd-service|systemd Service|systemd|Create, enable and start a custom systemd service.
+27-systemd-timer|systemd Timer|systemd|Create a systemd timer triggering a service.
+28-systemd-target|Default Target|systemd|Set the default systemd boot target.
+29-dnf-install|dnf Install|packages|Install a package using dnf.
+30-dnf-repo|dnf Repository|packages|Configure a custom dnf repository.
+31-dnf-group|Package Set|packages|Ensure a set of utility packages is installed.
+32-logs|Logs|filesystem|Locate and record entries from the system journal.
+33-process-priority|Process Priority|systemd|Adjust scheduling priority of a running task.
+34-cron-job|Scheduled Job|systemd|Schedule a recurring task with a systemd timer.
+35-at-job|Deferred Job|systemd|Schedule a one-off task via a oneshot service.
+36-resource-limits|Resource Limits|filesystem|Configure per-user resource limits.
+37-kernel-params|Kernel Parameters|filesystem|Set a persistent kernel tunable via sysctl.
+38-file-search|File Search|filesystem|Find files matching criteria and collect them.
+39-compression|Compression|filesystem|Compress a directory tree with gzip.
+40-archives|Archives|filesystem|Create a tar archive of a directory.
+41-links|Links|filesystem|Create symbolic and hard links to a target.
+42-env-vars|Environment Variables|filesystem|Set a persistent system-wide environment variable.
+43-find-perms|Permission Audit|filesystem|Find files with insecure permissions.
+44-recovery-fstab|fstab Recovery|storage|Repair a broken fstab entry to restore a mount.
+45-recovery-service|Service Recovery|systemd|Repair and re-enable a failed systemd service.
+46-troubleshoot-perms|Permissions Troubleshooting|filesystem|Diagnose and fix broken ownership on a directory.
+47-troubleshoot-selinux|SELinux Troubleshooting|selinux|Restore a correct SELinux context after a break.
+48-troubleshoot-firewall|Firewall Troubleshooting|firewall|Re-open a service blocked in firewalld.
+49-troubleshoot-storage|Storage Troubleshooting|storage|Recover a mount removed from fstab.
+50-troubleshoot-service|Service Troubleshooting|systemd|Re-enable a disabled critical service.
+51-user-lock|Account Lock|users|Lock and configure expiry on a user account.
+52-multi-objective|Combined Objectives|filesystem|Complete a multi-part task across users and files.
